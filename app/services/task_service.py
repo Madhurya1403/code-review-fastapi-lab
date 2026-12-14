@@ -27,14 +27,16 @@ def list_tasks(
     owner_id: int,
     status_filter: TaskStatus | None = None,
     priority_filter: TaskPriority | None = None,
+    limit: int = 50,
+    offset: int = 0,
 ) -> list[Task]:
-    """List tasks belonging to the specified user with optional filters."""
+    """List tasks belonging to the specified user with optional filters and pagination."""
     stmt = select(Task).where(Task.owner_id == owner_id)
     if status_filter is not None:
         stmt = stmt.where(Task.status == status_filter)
     if priority_filter is not None:
         stmt = stmt.where(Task.priority == priority_filter)
-    stmt = stmt.order_by(Task.created_at.desc(), Task.id.desc())
+    stmt = stmt.order_by(Task.created_at.desc(), Task.id.desc()).offset(offset).limit(limit)
     return list(db.scalars(stmt).all())
 
 

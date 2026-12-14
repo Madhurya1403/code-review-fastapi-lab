@@ -29,13 +29,17 @@ def list_tasks(
     current_user: Annotated[User, Depends(get_current_user)],
     status_filter: Annotated[TaskStatus | None, Query(alias="status")] = None,
     priority_filter: Annotated[TaskPriority | None, Query(alias="priority")] = None,
+    limit: Annotated[int, Query(ge=1, le=100)] = 50,
+    offset: Annotated[int, Query(ge=0)] = 0,
 ) -> list[Task]:
-    """Retrieve all tasks belonging to the authenticated user."""
+    """Retrieve tasks belonging to the authenticated user."""
     return task_service.list_tasks(
         db,
         owner_id=current_user.id,
         status_filter=status_filter,
         priority_filter=priority_filter,
+        limit=limit,
+        offset=offset,
     )
 
 
