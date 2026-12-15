@@ -3,6 +3,7 @@ repo_context_files = [
     "requirements.md",
     "README.md"
 ]
+repo_context_from_default_branch = true
 
 [pr_reviewer]
 extra_instructions = """
