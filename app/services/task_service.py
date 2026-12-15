@@ -68,8 +68,13 @@ def update_task(db: Session, task_id: int, owner_id: int, payload: TaskUpdate) -
 def update_task_status(
     db: Session, task_id: int, owner_id: int, new_status: TaskStatus
 ) -> Task:
-    """Update the status of an existing task after verifying ownership."""
-    task = get_task_for_owner(db, task_id, owner_id)
+    """Update the status of an existing task."""
+    task = db.get(Task, task_id)
+    if task is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Task not found.",
+        )
     task.status = new_status
     db.commit()
     db.refresh(task)

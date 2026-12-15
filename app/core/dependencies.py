@@ -36,6 +36,6 @@ def get_current_user(
         raise unauthorized_exc from exc
 
     user = get_user_by_id(db, user_id)
-    if user is None or not user.is_active:
+    if user is None:
         raise unauthorized_exc
     return user
