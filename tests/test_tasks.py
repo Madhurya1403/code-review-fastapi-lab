@@ -117,3 +117,25 @@ def test_task_not_found(client: TestClient) -> None:
     assert client.get("/tasks/99999", headers=headers).status_code == 404
     assert client.patch("/tasks/99999", headers=headers, json={"title": "X"}).status_code == 404
     assert client.delete("/tasks/99999", headers=headers).status_code == 404
+
+
+def test_task_list_pagination(client: TestClient) -> None:
+    headers = register_and_login(client)
+    for i in range(5):
+        resp = client.post("/tasks", headers=headers, json={"title": f"Task {i}"})
+        assert resp.status_code == 201
+
+    page_1 = client.get("/tasks?limit=2&offset=0", headers=headers)
+    assert page_1.status_code == 200
+    assert len(page_1.json()) == 2
+
+    page_2 = client.get("/tasks?limit=2&offset=2", headers=headers)
+    assert page_2.status_code == 200
+    assert len(page_2.json()) == 2
+
+    page_3 = client.get("/tasks?limit=2&offset=4", headers=headers)
+    assert page_3.status_code == 200
+    assert len(page_3.json()) == 1
+
+    assert client.get("/tasks?limit=0", headers=headers).status_code == 422
+    assert client.get("/tasks?offset=-1", headers=headers).status_code == 422
