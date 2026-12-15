@@ -36,13 +36,6 @@ class TaskUpdate(BaseModel):
     priority: TaskPriority | None = None
     deadline: datetime | None = None
 
-    @field_validator("title")
-    @classmethod
-    def title_must_not_be_blank(cls, v: str | None) -> str | None:
-        if v is None:
-            return None
-        return _validate_non_empty_title(v)
-
 
 class TaskStatusUpdate(BaseModel):
     """Request schema for updating only a task's status."""

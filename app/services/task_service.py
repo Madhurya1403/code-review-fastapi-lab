@@ -57,7 +57,7 @@ def get_task_for_owner(db: Session, task_id: int, owner_id: int) -> Task:
 def update_task(db: Session, task_id: int, owner_id: int, payload: TaskUpdate) -> Task:
     """Update fields on an existing task after verifying ownership."""
     task = get_task_for_owner(db, task_id, owner_id)
-    updates = payload.model_dump(exclude_unset=True)
+    updates = payload.model_dump(exclude_none=True)
     for field, value in updates.items():
         setattr(task, field, value)
     db.commit()
