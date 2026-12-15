@@ -1,0 +1,14 @@
+[config]
+repo_context_files = [
+    "requirements.md",
+    "README.md"
+]
+
+[pr_reviewer]
+extra_instructions = """
+Evaluate code changes against the functional and security
+requirements specified in requirements.md.
+
+Prioritize correctness, authorization, input validation,
+data integrity, and edge cases.
+"""
